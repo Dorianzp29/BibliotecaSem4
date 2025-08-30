@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Biblioteca.Models.EjemplarModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var libros = ViewBag.LibrosLookup as IDictionary<int, string>;
+
+}
+
+<h1>Lista de Ejemplares</h1>
+
+<p>
+    <a asp-action="Create">Añadir Ejemplar</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.LibroId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CodigoUnico)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ubicacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaIngreso)
+            </th>
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                 @{
+                 string titulo;
+                 var textoLibro = (libros != null && libros.TryGetValue(item.LibroId, out titulo))
+                 ? titulo
+                 : item.LibroId.ToString();
+                  }
+                 @textoLibro
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoUnico)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ubicacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Estado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaIngreso)
+            </td>
+            
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

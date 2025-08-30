@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Biblioteca.Models.PrestamosModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var usuarios = ViewBag.UsuariosLookup as IDictionary<int, string>;
+    var ejemplares = ViewBag.EjemplaresLookup as IDictionary<int, string>;
+}
+    
+
+<h1>Lista de préstamos</h1>
+
+<p>
+    <a asp-action="Create">Añadir Préstamo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EjemplarId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UsuarioId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaPrestamo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaCompromiso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaDevolucion)
+            </th>
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                    @{
+                        string titulo;
+                        var texto = (ejemplares != null && ejemplares.TryGetValue(item.EjemplarId, out titulo))
+                        ? titulo
+                        : item.EjemplarId.ToString();
+                    }
+                    @texto
+                </td>
+                <td>
+                    @{
+                        string nombre;
+                        var textoU = (usuarios != null && usuarios.TryGetValue(item.UsuarioId, out nombre))
+                        ? nombre
+                        : item.UsuarioId.ToString();
+                    }
+                    @textoU
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaPrestamo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaCompromiso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDevolucion)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
